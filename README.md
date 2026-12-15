@@ -202,6 +202,26 @@ Hard safety violations (e.g., uncalibrated RDSR or tube saturation) return struc
 
 ---
 
+## Local MedGemma 2 TG-233 Task Compiler, NCRP 168 Sentinel Narrator & MCP Host
+
+`radpareto_engine.medgemma_adapter` connects local [MedGemma 2](https://developers.google.com/health-ai-developer-foundations/medgemma) (via Ollama, zero extra pip dependencies) to the deterministic AAPM TG-233 / TG-204 / NCRP 168 physics kernel:
+
+- **`compile_indication_to_tg233_task_with_medgemma` + `optimize_order_with_deterministic_engine`**: compiles unstructured CT clinical orders (e.g., *"rule out 3 mm hypervascular HCC in cirrhotic liver, BMI 35"*) into Pydantic-validated `ClinicalTaskSpec` (`iodine` / `soft_tissue` / `calcium_bone` / `air_lung`, diameter, physical contrast HU floor, habitus $D_w$) and feeds them straight into `invert_min_dose_for_dprime`.
+- **`draft_fluoro_sentinel_followup_with_medgemma`**: applies deterministic NCRP 168 / TJC sentinel tiering (`<2 Gy`, `2–5 Gy`, `5–15 Gy` SRDL, `≥15 Gy` TJC Sentinel) and drafts grounded QMP/patient follow-up narratives verified to cite the exact deterministic `peak_skin_dose_gy`.
+- **`run_medgemma_mcp_session`**: drives all 10 provenance-gated `MCPServer` tools natively (`think=True` for tool routing).
+
+**Verified 3-way gain audit** (`scripts/audit_medgemma_gain.py`; logged in `results/medgemma_e4b_audit.json` & `results/medgemma_26b_audit.json`):
+- *Computational config*: NVIDIA Tesla T4 (15 GB VRAM) via Ollama with `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q4_0`, `num_ctx=4096`, `temperature=0.0` (`medgemma2` E4B vs `medgemma2:26b` 26B MoE).
+
+| Benchmark Task | Fixed Default Protocol | MedGemma 2 E4B | MedGemma 2 26B MoE |
+| :--- | :---: | :---: | :---: |
+| **Clinical Order → TG-233 Material / Diameter / Habitus $D_w$ (6 orders)** | `2/6` mat · `0/6` full | **`6/6` · `6/6` · `6/6`** | **`6/6` · `6/6` · `6/6`** (`80 kVp` K-edge CTA) |
+| **Deterministic Inverse Dose Solver Convergence** | N/A | **`6/6` (`0.32 mGy` lung)** | **`6/6` (`0.32 mGy` lung, `1.51 mGy` CTA)** |
+| **NCRP 168 / TJC Sentinel Narratives Grounded in Exact PSD** | N/A | **`2/2` (`6.40` & `16.20 Gy`)** | **`2/2` (`6.40` & `16.20 Gy`)** |
+| **Live 10-Tool Native MCP Call (`radpareto_compute_ssde_and_psd`)** | N/A | **`1/1` (`15.438 mGy`)** | **`1/1` (`15.438 mGy`)** |
+
+---
+
 ## Documentation, Citations & License
 
 - **Technical Specification:** [`docs/ENGINE_SPECIFICATION.md`](docs/ENGINE_SPECIFICATION.md)

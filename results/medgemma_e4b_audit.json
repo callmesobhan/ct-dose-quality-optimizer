@@ -1,0 +1,164 @@
+{
+  "model": "medgemma2",
+  "summary": {
+    "baseline_fixed_protocol_material_accuracy": "2/6",
+    "baseline_fixed_protocol_full_match": "0/6",
+    "medgemma2_material_accuracy": "6/6",
+    "medgemma2_diameter_accuracy": "6/6",
+    "medgemma2_habitus_dw_accuracy": "6/6",
+    "medgemma2_deterministic_solver_solved": "6/6",
+    "ncrp168_tjc_narrative_grounded": "2/2",
+    "mcp_live_tool_calls": 1,
+    "mcp_tool_names": [
+      "radpareto_compute_ssde_and_psd"
+    ],
+    "elapsed_sec": 53.64
+  },
+  "orders": [
+    {
+      "id": "arterial_hcc_obese",
+      "expected_material": "iodine",
+      "pred_material": "iodine",
+      "expected_diam_mm": 3.0,
+      "pred_diam_mm": 3.0,
+      "pred_dw_cm": 36.0,
+      "mat_ok": true,
+      "diam_ok": true,
+      "dw_ok": true,
+      "deterministic_opt": {
+        "task_name": "rule out 3 mm hypervascular HCC in cirrhotic liver",
+        "material_type": "iodine",
+        "diameter_mm": 3.0,
+        "contrast_hu": 150.0,
+        "d_w_cm": 36.0,
+        "kvp": 100.0,
+        "min_ctdi_vol_mgy": 3.027,
+        "min_ssde_mgy": 2.99,
+        "achieved_d_prime": 4.5
+      }
+    },
+    {
+      "id": "hypodense_liver_met_avg",
+      "expected_material": "soft_tissue",
+      "pred_material": "soft_tissue",
+      "expected_diam_mm": 8.0,
+      "pred_diam_mm": 8.0,
+      "pred_dw_cm": 28.0,
+      "mat_ok": true,
+      "diam_ok": true,
+      "dw_ok": true,
+      "deterministic_opt": {
+        "task_name": "Portal-venous abdomen CT",
+        "material_type": "soft_tissue",
+        "diameter_mm": 8.0,
+        "contrast_hu": 30.0,
+        "d_w_cm": 28.0,
+        "kvp": 120.0,
+        "min_ctdi_vol_mgy": 2.978,
+        "min_ssde_mgy": 3.946,
+        "achieved_d_prime": 4.0
+      }
+    },
+    {
+      "id": "renal_calculus_thin",
+      "expected_material": "calcium_bone",
+      "pred_material": "calcium_bone",
+      "expected_diam_mm": 4.0,
+      "pred_diam_mm": 4.0,
+      "pred_dw_cm": 22.0,
+      "mat_ok": true,
+      "diam_ok": true,
+      "dw_ok": true,
+      "deterministic_opt": {
+        "task_name": "Low-dose unenhanced renal colic CT",
+        "material_type": "calcium_bone",
+        "diameter_mm": 4.0,
+        "contrast_hu": 300.0,
+        "d_w_cm": 22.0,
+        "kvp": 100.0,
+        "min_ctdi_vol_mgy": 0.322,
+        "min_ssde_mgy": 0.532,
+        "achieved_d_prime": 15.319
+      }
+    },
+    {
+      "id": "pulmonary_nodule_avg",
+      "expected_material": "air_lung",
+      "pred_material": "air_lung",
+      "expected_diam_mm": 4.0,
+      "pred_diam_mm": 4.0,
+      "pred_dw_cm": 28.0,
+      "mat_ok": true,
+      "diam_ok": true,
+      "dw_ok": true,
+      "deterministic_opt": {
+        "task_name": "Chest CT follow-up: characterize 4 mm solid pulmonary nodule in right upper lobe",
+        "material_type": "air_lung",
+        "diameter_mm": 4.0,
+        "contrast_hu": 500.0,
+        "d_w_cm": 28.0,
+        "kvp": 100.0,
+        "min_ctdi_vol_mgy": 0.322,
+        "min_ssde_mgy": 0.427,
+        "achieved_d_prime": 11.841
+      }
+    },
+    {
+      "id": "pe_cta_overweight",
+      "expected_material": "iodine",
+      "pred_material": "iodine",
+      "expected_diam_mm": 2.5,
+      "pred_diam_mm": 2.5,
+      "pred_dw_cm": 32.0,
+      "mat_ok": true,
+      "diam_ok": true,
+      "dw_ok": true,
+      "deterministic_opt": {
+        "task_name": "CT pulmonary angiography (CTA)",
+        "material_type": "iodine",
+        "diameter_mm": 2.5,
+        "contrast_hu": 100.0,
+        "d_w_cm": 32.0,
+        "kvp": 100.0,
+        "min_ctdi_vol_mgy": 4.655,
+        "min_ssde_mgy": 5.325,
+        "achieved_d_prime": 4.5
+      }
+    },
+    {
+      "id": "bariatric_pancreatic_mass",
+      "expected_material": "soft_tissue",
+      "pred_material": "soft_tissue",
+      "expected_diam_mm": 10.0,
+      "pred_diam_mm": 10.0,
+      "pred_dw_cm": 36.0,
+      "mat_ok": true,
+      "diam_ok": true,
+      "dw_ok": true,
+      "deterministic_opt": {
+        "task_name": "Abdominal CT",
+        "material_type": "soft_tissue",
+        "diameter_mm": 10.0,
+        "contrast_hu": 25.0,
+        "d_w_cm": 36.0,
+        "kvp": 120.0,
+        "min_ctdi_vol_mgy": 15.075,
+        "min_ssde_mgy": 14.89,
+        "achieved_d_prime": 4.0
+      }
+    }
+  ],
+  "narratives": [
+    {
+      "tier": "NCRP168_SRDL_FOLLOWUP",
+      "grounded": true,
+      "text": "The procedure involved a complex hepatic TACE embolization, resulting in a deterministic 3D Peak Skin Dose of **6.40 Gy** at the **right lateral abdomen** anatomical hotspot. This dose level necessitates mandatory NCRP 168 Substantial Radiation Dose Level (SRDL) notification to the QMP and performin"
+    },
+    {
+      "tier": "TJC_SENTINEL_EVENT",
+      "grounded": true,
+      "text": "The procedure involved recanalization of a chronic total coronary occlusion (CTO PCI), resulting in a deterministic 3D Peak Skin Dose of **16.20 Gy** at the **left posterior thorax** anatomical hotspot. This event is classified as a **TJC_SENTINEL_EVENT**, necessitating immediate notification to the"
+    }
+  ],
+  "mcp_final_answer": "The AAPM TG-204/220 SSDE for the abdomen_pelvis CT scan with a CTDIvol of 14.0 mGy, a water-equivalent diameter (D_w) of 33.0 cm, and a kVp of 120 kVp is **15.438 mGy**.\n\nThe calculated organ-specific doses are:\n- **Liver:** 16.056 mGy\n- **Kidney:** 16.673 mGy\n- **Stomach:** 15.747 mGy\n- **Colon:** 14.820 mGy\n\nThese values are derived from the deterministic radpareto-engine tool using the specified parameters."
+}

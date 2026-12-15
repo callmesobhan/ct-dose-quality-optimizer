@@ -1,0 +1,164 @@
+{
+  "model": "medgemma2:26b",
+  "summary": {
+    "baseline_fixed_protocol_material_accuracy": "2/6",
+    "baseline_fixed_protocol_full_match": "0/6",
+    "medgemma2_material_accuracy": "6/6",
+    "medgemma2_diameter_accuracy": "6/6",
+    "medgemma2_habitus_dw_accuracy": "6/6",
+    "medgemma2_deterministic_solver_solved": "6/6",
+    "ncrp168_tjc_narrative_grounded": "2/2",
+    "mcp_live_tool_calls": 1,
+    "mcp_tool_names": [
+      "radpareto_compute_ssde_and_psd"
+    ],
+    "elapsed_sec": 178.98
+  },
+  "orders": [
+    {
+      "id": "arterial_hcc_obese",
+      "expected_material": "iodine",
+      "pred_material": "iodine",
+      "expected_diam_mm": 3.0,
+      "pred_diam_mm": 3.0,
+      "pred_dw_cm": 38.0,
+      "mat_ok": true,
+      "diam_ok": true,
+      "dw_ok": true,
+      "deterministic_opt": {
+        "task_name": "Hypervascular HCC detection in cirrhotic liver",
+        "material_type": "iodine",
+        "diameter_mm": 3.0,
+        "contrast_hu": 120.0,
+        "d_w_cm": 38.0,
+        "kvp": 100.0,
+        "min_ctdi_vol_mgy": 8.772,
+        "min_ssde_mgy": 8.051,
+        "achieved_d_prime": 5.0
+      }
+    },
+    {
+      "id": "hypodense_liver_met_avg",
+      "expected_material": "soft_tissue",
+      "pred_material": "soft_tissue",
+      "expected_diam_mm": 8.0,
+      "pred_diam_mm": 8.0,
+      "pred_dw_cm": 29.0,
+      "mat_ok": true,
+      "diam_ok": true,
+      "dw_ok": true,
+      "deterministic_opt": {
+        "task_name": "Detection of low-contrast hepatic metastasis",
+        "material_type": "soft_tissue",
+        "diameter_mm": 8.0,
+        "contrast_hu": 25.0,
+        "d_w_cm": 29.0,
+        "kvp": 120.0,
+        "min_ctdi_vol_mgy": 5.154,
+        "min_ssde_mgy": 6.582,
+        "achieved_d_prime": 4.0
+      }
+    },
+    {
+      "id": "renal_calculus_thin",
+      "expected_material": "calcium_bone",
+      "pred_material": "calcium_bone",
+      "expected_diam_mm": 4.0,
+      "pred_diam_mm": 4.0,
+      "pred_dw_cm": 22.0,
+      "mat_ok": true,
+      "diam_ok": true,
+      "dw_ok": true,
+      "deterministic_opt": {
+        "task_name": "Detection of 4 mm ureteral calculus",
+        "material_type": "calcium_bone",
+        "diameter_mm": 4.0,
+        "contrast_hu": 450.0,
+        "d_w_cm": 22.0,
+        "kvp": 100.0,
+        "min_ctdi_vol_mgy": 0.322,
+        "min_ssde_mgy": 0.532,
+        "achieved_d_prime": 23.009
+      }
+    },
+    {
+      "id": "pulmonary_nodule_avg",
+      "expected_material": "air_lung",
+      "pred_material": "air_lung",
+      "expected_diam_mm": 4.0,
+      "pred_diam_mm": 4.0,
+      "pred_dw_cm": 29.0,
+      "mat_ok": true,
+      "diam_ok": true,
+      "dw_ok": true,
+      "deterministic_opt": {
+        "task_name": "Pulmonary Nodule Characterization",
+        "material_type": "air_lung",
+        "diameter_mm": 4.0,
+        "contrast_hu": 500.0,
+        "d_w_cm": 29.0,
+        "kvp": 100.0,
+        "min_ctdi_vol_mgy": 0.322,
+        "min_ssde_mgy": 0.411,
+        "achieved_d_prime": 10.714
+      }
+    },
+    {
+      "id": "pe_cta_overweight",
+      "expected_material": "iodine",
+      "pred_material": "iodine",
+      "expected_diam_mm": 2.5,
+      "pred_diam_mm": 2.5,
+      "pred_dw_cm": 33.0,
+      "mat_ok": true,
+      "diam_ok": true,
+      "dw_ok": true,
+      "deterministic_opt": {
+        "task_name": "Subsegmental Pulmonary Embolism Detection",
+        "material_type": "iodine",
+        "diameter_mm": 2.5,
+        "contrast_hu": 150.0,
+        "d_w_cm": 33.0,
+        "kvp": 80.0,
+        "min_ctdi_vol_mgy": 1.506,
+        "min_ssde_mgy": 1.66,
+        "achieved_d_prime": 4.5
+      }
+    },
+    {
+      "id": "bariatric_pancreatic_mass",
+      "expected_material": "soft_tissue",
+      "pred_material": "soft_tissue",
+      "expected_diam_mm": 10.0,
+      "pred_diam_mm": 10.0,
+      "pred_dw_cm": 38.0,
+      "mat_ok": true,
+      "diam_ok": true,
+      "dw_ok": true,
+      "deterministic_opt": {
+        "task_name": "Pancreatic mass detection in morbidly obese patient",
+        "material_type": "soft_tissue",
+        "diameter_mm": 10.0,
+        "contrast_hu": 25.0,
+        "d_w_cm": 38.0,
+        "kvp": 120.0,
+        "min_ctdi_vol_mgy": 27.623,
+        "min_ssde_mgy": 25.351,
+        "achieved_d_prime": 4.5
+      }
+    }
+  ],
+  "narratives": [
+    {
+      "tier": "NCRP168_SRDL_FOLLOWUP",
+      "grounded": true,
+      "text": "The procedure resulted in a deterministic 3D Peak Skin Dose of 6.40 Gy at the right lateral abdomen, triggering the NCRP168_SRDL_FOLLOWUP regulatory tier. In accordance with NCRP 168 mandates, the QMP and performing physician have been notified of this Substantial Radiation Dose Level (SRDL). The ex"
+    },
+    {
+      "tier": "TJC_SENTINEL_EVENT",
+      "grounded": true,
+      "text": "The fluoroscopy procedure for Recanalization of chronic total coronary occlusion (CTO PCI) resulted in a deterministic 3D Peak Skin Dose of 16.20 Gy, with the anatomical hotspot identified in the left posterior thorax. This exposure exceeds the threshold for deterministic effects and is classified u"
+    }
+  ],
+  "mcp_final_answer": "The computed AAPM TG-204/220 SSDE for the specified abdomen_pelvis CT scan is **15.44 mGy**.\n\n**Calculation Details:**\n*   **CTDIvol:** 14.0 mGy\n*   **Water-Equivalent Diameter ($D_w$):** 33.0 cm\n*   **Conversion Factor:** 1.1027\n*   **SSDE:** 15.437985348415925 mGy\n\n**Organ Dose Surrogates (mGy):**\n*   **Liver:** 16.06\n*   **Kidney:** 16.67\n*   **Stomach:** 15.75\n*   **Colon:** 14.82"
+}
