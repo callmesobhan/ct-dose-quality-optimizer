@@ -1,7 +1,7 @@
-RadPareto Non-Commercial Research and Personal Use License
+CT Dose & Quality Optimizer Non-Commercial Research and Personal Use License
 Version 1.0 (SPDX: LicenseRef-RadPareto-NonCommercial-Research-1.0)
 
-Copyright (c) 2026 Sobhan / RadPareto Engine Contributors.
+Copyright (c) 2026 Sobhan / CT Dose & Quality Optimizer Contributors.
 All rights reserved.
 
 ===============================================================================
@@ -32,7 +32,7 @@ thesis, dissertation, technical report, benchmark, presentation, or public
 derivative work that uses, evaluates, adapts, or builds upon the Software or
 its outputs MUST include:
 
-  (a) Explicit attribution to the Software ("radpareto-engine") and a citation
+  (a) Explicit attribution to the Software ("ct-dose-quality-optimizer") and a citation
       matching the bibliographic metadata provided in CITATION.cff;
   (b) Preservation of this LICENSE file, the NOTICE file, and all copyright
       notices in any redistributed copies or permitted non-commercial
@@ -69,7 +69,7 @@ official repository: https://github.com/callmesobhan/ct-dose-quality-optimizer
 4. RESEARCH SOFTWARE NOTICE — NOT A MEDICAL DEVICE
 ===============================================================================
 
-radpareto-engine is RESEARCH SOFTWARE provided exclusively for academic
+ct-dose-quality-optimizer is RESEARCH SOFTWARE provided exclusively for academic
 research, medical physics education, algorithm benchmarking, and phantom
 metrology prototyping.
 

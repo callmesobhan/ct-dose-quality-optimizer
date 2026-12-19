@@ -10,15 +10,15 @@
 [![Audit: 18/18 Pass](https://img.shields.io/badge/independent%20audit-18%2F18%20PASS-008B9E?style=flat-square&labelColor=173B63)](docs/AUDIT_REPORT.md)
 [![Version: v0.3.0](https://img.shields.io/badge/version-v0.3.0-0F4C81?style=flat-square&labelColor=173B63)](pyproject.toml)
 
-> **LICENSE & RESEARCH SOFTWARE NOTICE — NON-COMMERCIAL ONLY & NOT A MEDICAL DEVICE.** `radpareto-engine` is licensed strictly for **non-commercial academic/scientific research (with mandatory citation per [`CITATION.cff`](CITATION.cff)) and private personal use only** — **no commercial use is permitted** without a separate written license (see [`LICENSE`](LICENSE)). It has **not** been cleared or approved by the FDA, EU MDR, or any regulatory authority, and **must not** be used for clinical diagnosis, automated scanner exposure control, or unverified clinical dose reporting without Qualified Medical Physicist (QMP) commissioning.
+> **LICENSE & RESEARCH SOFTWARE NOTICE — NON-COMMERCIAL ONLY & NOT A MEDICAL DEVICE.** `ct-dose-quality-optimizer` is licensed strictly for **non-commercial academic/scientific research (with mandatory citation per [`CITATION.cff`](CITATION.cff)) and private personal use only** — **no commercial use is permitted** without a separate written license (see [`LICENSE`](LICENSE)). It has **not** been cleared or approved by the FDA, EU MDR, or any regulatory authority, and **must not** be used for clinical diagnosis, automated scanner exposure control, or unverified clinical dose reporting without Qualified Medical Physicist (QMP) commissioning.
 
 ---
 
-## Why `radpareto-engine`?
+## Why `ct-dose-quality-optimizer`?
 
 Consumer AI chat interfaces cannot ingest binary DICOM phantoms or DICOM Radiation Dose Structured Reports (RDSR), verify discrete Parseval noise-power conservation, ray-cast multi-angle C-arm fluoroscopy beams onto 3D patient entrance skin, or enforce real X-ray tube current/power/heat saturation ceilings while solving exact inverse Dose–Detectability frontiers.
 
-`radpareto-engine` solves this end-to-end with strictly typed **Pydantic v2** Physics IR, **cryptographic SHA-256 provenance**, **5 hard `AbstentionCode` safety gates**, an autonomous **Critic-Verifier Agent Harness**, and a zero-bloat **JSON-RPC 2.0 stdio MCP server**.
+`ct-dose-quality-optimizer` solves this end-to-end with strictly typed **Pydantic v2** Physics IR, **cryptographic SHA-256 provenance**, **5 hard `AbstentionCode` safety gates**, an autonomous **Critic-Verifier Agent Harness**, and a zero-bloat **JSON-RPC 2.0 stdio MCP server**.
 
 ---
 
