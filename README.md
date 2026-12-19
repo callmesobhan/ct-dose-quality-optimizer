@@ -1,4 +1,4 @@
-# `radpareto-engine`
+# CT Dose & Quality Optimizer
 
 **Closed-Loop AAPM TG-233 Task-Based Image Quality × Organ & Peak-Skin-Dose Pareto Protocol Optimization Engine with Frontier Agent Harness & MCP Server**
 
